@@ -1,78 +1,77 @@
+import ThemeToggle from "./components/layout/ThemeToggle";
 
 function App() {
   return (
-    <main className="min-h-screen bg-slate-50 px-6 py-20">
-
+    <main
+      className="min-h-screen px-6 py-12"
+      style={{ background: "var(--background)" }}
+    >
       <div className="mx-auto max-w-5xl">
 
-        <span className="inline-flex rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-700">
-          Personal Developer Portfolio
-        </span>
+        <header className="flex items-center justify-between">
+          <h1 className="text-xl font-bold">
+            Portfolio<span style={{ color: "var(--accent)" }}>.</span>
+          </h1>
 
-        <h1 className="mt-8 text-4xl font-bold tracking-tight text-slate-900 sm:text-6xl">
-          Building ideas into
-          <span className="block text-blue-600">
-            digital experiences.
-          </span>
-        </h1>
+          <ThemeToggle />
+        </header>
 
-        <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-          Welcome to my personal portfolio. Explore my
-          education, technical skills, projects, achievements
-          and coding journey.
-        </p>
+        <section className="py-24">
 
-        <div className="mt-10 flex flex-wrap gap-4">
-          <a
-            href="#projects"
-            className="rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-1 hover:bg-blue-700"
+          <p
+            className="font-semibold"
+            style={{ color: "var(--accent)" }}
           >
-            Explore Projects
-          </a>
+            PERSONAL DEVELOPER PORTFOLIO
+          </p>
 
-          <a
-            href="#contact"
-            className="rounded-xl border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-700 transition hover:border-blue-400 hover:text-blue-600"
-          >
-            Contact Me
-          </a>
-        </div>
-
-        <div className="mt-20 grid gap-5 sm:grid-cols-3">
-
-          {[
-            {
-              title: 'Education',
-              description: 'My academic journey',
-            },
-            {
-              title: 'Projects',
-              description: 'Things I have built',
-            },
-            {
-              title: 'Coding',
-              description: 'My problem-solving journey',
-            },
-          ].map((item) => (
-            <div
-              key={item.title}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+          <h2 className="mt-5 text-4xl font-bold sm:text-6xl">
+            Turning ideas into
+            <span
+              className="block"
+              style={{ color: "var(--accent)" }}
             >
-              <h2 className="text-xl font-bold text-slate-900">
-                {item.title}
-              </h2>
+              digital experiences.
+            </span>
+          </h2>
 
-              <p className="mt-2 text-slate-500">
-                {item.description}
-              </p>
-            </div>
-          ))}
+          <p
+            className="mt-6 max-w-2xl text-lg leading-8"
+            style={{ color: "var(--text-secondary)" }}
+          >
+            A developer passionate about building meaningful
+            digital products, solving problems and continuously
+            learning new technologies.
+          </p>
 
-        </div>
+          <div className="mt-12 grid gap-5 sm:grid-cols-3">
+
+            {["Education", "Projects", "Achievements"].map((item) => (
+              <div
+                key={item}
+                className="rounded-2xl border p-7 transition duration-300 hover:-translate-y-2"
+                style={{
+                  background: "var(--surface)",
+                  borderColor: "var(--border)",
+                  boxShadow: "var(--shadow)",
+                }}
+              >
+                <h3 className="text-xl font-bold">{item}</h3>
+
+                <p
+                  className="mt-3"
+                  style={{ color: "var(--text-secondary)" }}
+                >
+                  Explore my {item.toLowerCase()} journey.
+                </p>
+              </div>
+            ))}
+
+          </div>
+        </section>
       </div>
-
     </main>
-  )
+  );
 }
 
-export default App
+export default App;
