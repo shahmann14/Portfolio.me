@@ -1,5 +1,6 @@
 import Navbar from "./components/layout/Navbar";
 import ScrollProgress from "./components/layout/ScrollProgress";
+import HeroSection from "./sections/Hero/HeroSection";
 
 const sections = [
   {
@@ -47,7 +48,7 @@ function App() {
       <Navbar />
 
       <main>
-        {/* Home section */}
+        <HeroSection />
 
         <section
           id="home"
