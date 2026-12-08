@@ -61,3 +61,28 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Glassmorphism surfaces */
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow);
+}
+
+/* Optional: subtle background decoration */
+.glass-background {
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(96, 165, 250, 0.12),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      rgba(167, 139, 250, 0.10),
+      transparent 35%
+    ),
+    var(--background);
+}
