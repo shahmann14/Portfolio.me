@@ -7,6 +7,8 @@ import AboutSection from "./sections/About/AboutSection";
 import EducationSection from "./sections/Education/EducationSection";
 import SkillsSection from "./sections/Skills/SkillsSection";
 import ProjectsSection from "./sections/Projects/ProjectsSection";
+import ExperienceSection from "./sections/Experience/ExperienceSection";
+import AchievementsSection from "./sections/Achievements/AchievementsSection";
 
 const sections = [
 
@@ -45,6 +47,8 @@ function App() {
         <EducationSection />
         <SkillsSection />
         <ProjectsSection />
+        <ExperienceSection />
+        <AchievementsSection />
 
         {/* Remaining Portfolio Sections */}
         {sections.map((section, index) => (
