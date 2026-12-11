@@ -1,15 +1,16 @@
 // Personal Information and Profile Data
 
 export const profile = {
-  name: "Your Name",
-  greeting: "Hello, I'm",
+  name: "Mann Shah",
+  greeting: "Hey, there!",
   headline: "Building digital experiences that matter.",
   description:
-    "I'm a developer passionate about web development, problem-solving, and building useful digital products.",
+    "I'm a developer passionate about web development, java development, problem-solving, and building useful digital products.",
 
   roles: [
     "Full Stack Developer",
     "React Developer",
+    "Java Developer",
     "Problem Solver",
     "Tech Enthusiast",
   ],
@@ -21,15 +22,15 @@ export const profile = {
   socials: [
     {
       name: "GitHub",
-      url: "", // Add your GitHub profile URL
+      url: "https://github.com/shahmann14", // Add your GitHub profile URL
     },
     {
       name: "LinkedIn",
-      url: "", // Add your LinkedIn profile URL
+      url: "https://www.linkedin.com/in/mann-shah-b454b7329/", // Add your LinkedIn profile URL
     },
     {
       name: "LeetCode",
-      url: "", // Add your LeetCode profile URL
+      url: "https://leetcode.com/u/shahmann/", // Add your LeetCode profile URL
     },
   ],
 };

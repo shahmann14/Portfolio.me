@@ -32,7 +32,7 @@ export default function AchievementsSection() {
             Achievements<span className="text-blue-500">.</span>
           </h2>
 
-          <p className="mt-4 max-w-2xl leading-7 text-[var(--muted-foreground)]">
+          <p className="mt-4 max-w-2xl leading-7 text-(--muted-foreground)">
             Competitions, milestones, and experiences that have helped me
             grow and challenge myself.
           </p>
@@ -62,7 +62,7 @@ export default function AchievementsSection() {
                     <Icon size={28} />
                   </div>
 
-                  <span className="rounded-full border border-[var(--glass-border)] px-3 py-1 text-xs font-medium text-[var(--muted-foreground)]">
+                  <span className="rounded-full border border-(--glass-border) px-3 py-1 text-xs font-medium text-(--muted-foreground)">
                     {achievement.year}
                   </span>
                 </div>
@@ -75,19 +75,19 @@ export default function AchievementsSection() {
                   {achievement.title}
                 </h3>
 
-                <p className="mt-1 text-sm text-[var(--muted-foreground)]">
+                <p className="mt-1 text-sm text-(--muted-foreground)">
                   {achievement.organization}
                 </p>
 
-                <p className="mt-5 leading-7 text-[var(--muted-foreground)]">
+                <p className="mt-5 leading-7 text-(--muted-foreground)">
                   {achievement.description}
                 </p>
 
-                <ul className="mt-5 space-y-3 border-t border-[var(--glass-border)] pt-5">
+                <ul className="mt-5 space-y-3 border-t border-(--glass-border) pt-5">
                   {achievement.highlights.map((highlight) => (
                     <li key={highlight} className="flex gap-3 text-sm">
                       <span className="font-bold text-blue-500">✓</span>
-                      <span className="text-[var(--muted-foreground)]">
+                      <span className="text-(--muted-foreground)">
                         {highlight}
                       </span>
                     </li>

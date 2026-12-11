@@ -26,7 +26,7 @@ export default function ExperienceSection() {
             Experience<span className="text-blue-500">.</span>
           </h2>
 
-          <p className="mt-4 max-w-2xl leading-7 text-[var(--muted-foreground)]">
+          <p className="mt-4 max-w-2xl leading-7 text-(--muted-foreground)">
             My professional journey, learning experiences, and opportunities
             to grow as a developer.
           </p>
@@ -43,7 +43,7 @@ export default function ExperienceSection() {
                 transition={{ duration: 0.5 }}
                 className="glass-panel relative rounded-2xl p-7"
               >
-                <span className="absolute -left-[2.55rem] top-8 h-4 w-4 rounded-full border-4 border-[var(--background)] bg-blue-500" />
+                <span className="absolute left-[-2.55rem] top-8 h-4 w-4 rounded-full border-4 border-(--background) bg-blue-500" />
 
                 <div className="mb-4 flex items-start gap-4">
                   <div className="rounded-xl bg-blue-500/10 p-3 text-blue-500">
@@ -58,13 +58,13 @@ export default function ExperienceSection() {
                   </div>
                 </div>
 
-                <div className="mb-4 flex flex-wrap gap-3 text-sm text-[var(--muted-foreground)]">
+                <div className="mb-4 flex flex-wrap gap-3 text-sm text-(--muted-foreground)">
                   <span>{experience.type}</span>
                   <span>•</span>
                   <span>{experience.duration}</span>
                 </div>
 
-                <p className="mb-4 leading-7 text-[var(--muted-foreground)]">
+                <p className="mb-4 leading-7 text-(--muted-foreground)">
                   {experience.description}
                 </p>
 
@@ -86,7 +86,7 @@ export default function ExperienceSection() {
               className="mx-auto mb-4 text-blue-500"
             />
             <h3 className="text-xl font-semibold">Your journey starts here</h3>
-            <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-[var(--muted-foreground)]">
+            <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-(--muted-foreground)">
               Professional experience and internships will appear here as
               you add them.
             </p>
