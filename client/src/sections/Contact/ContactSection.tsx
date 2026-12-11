@@ -1,16 +1,20 @@
+
 import { useState, type FormEvent } from "react";
+import axios from "axios";
 import { motion, useReducedMotion } from "motion/react";
 import {
   Mail,
   MapPin,
   Send,
   MessageSquare,
-  Code2
+  Code2,
+  LoaderCircle,
 } from "lucide-react";
 import { Linkedin } from "lucide-brands";
 
 export default function ContactSection() {
   const shouldReduceMotion = useReducedMotion();
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -19,6 +23,8 @@ export default function ContactSection() {
   });
 
   const [status, setStatus] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
 
   const handleChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -29,12 +35,43 @@ export default function ContactSection() {
     });
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    setStatus(
-      "Your form is ready. Message sending will be enabled after backend integration.",
-    );
+    setStatus("");
+    setIsSubmitting(true);
+
+    try {
+      const response = await axios.post(
+        `${import.meta.env.VITE_API_URL}/api/contact`,
+        formData,
+      );
+
+      setStatus(response.data.message);
+      setIsSuccess(true);
+
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error("Contact submission error:", error);
+
+      setIsSuccess(false);
+
+      if (axios.isAxiosError(error)) {
+        setStatus(
+          error.response?.data?.message ||
+            "Unable to send your message. Please try again.",
+        );
+      } else {
+        setStatus("Something went wrong. Please try again.");
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -147,6 +184,7 @@ export default function ContactSection() {
                   onChange={handleChange}
                   placeholder="Enter your name"
                   required
+                  disabled={isSubmitting}
                   className="w-full rounded-xl border border-(--glass-border) bg-(--glass-bg) px-4 py-3 outline-none transition focus:border-blue-500"
                 />
               </div>
@@ -163,6 +201,7 @@ export default function ContactSection() {
                   onChange={handleChange}
                   placeholder="Enter your email"
                   required
+                  disabled={isSubmitting}
                   className="w-full rounded-xl border border-(--glass-border) bg-(--glass-bg) px-4 py-3 outline-none transition focus:border-blue-500"
                 />
               </div>
@@ -180,6 +219,7 @@ export default function ContactSection() {
                 onChange={handleChange}
                 placeholder="What is this about?"
                 required
+                disabled={isSubmitting}
                 className="w-full rounded-xl border border-(--glass-border) bg-(--glass-bg) px-4 py-3 outline-none transition focus:border-blue-500"
               />
             </div>
@@ -196,22 +236,38 @@ export default function ContactSection() {
                 placeholder="Write your message here..."
                 rows={5}
                 required
+                disabled={isSubmitting}
                 className="w-full resize-none rounded-xl border border-(--glass-border) bg-(--glass-bg) px-4 py-3 outline-none transition focus:border-blue-500"
               />
             </div>
 
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 font-semibold text-white transition hover:bg-blue-700"
+              disabled={isSubmitting}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              Send Message
-              <Send size={17} />
+              {isSubmitting ? (
+                <>
+                  Sending...
+                  <LoaderCircle size={17} className="animate-spin" />
+                </>
+              ) : (
+                <>
+                  Send Message
+                  <Send size={17} />
+                </>
+              )}
             </button>
 
             {status && (
               <p
                 role="status"
-                className="rounded-xl bg-blue-500/10 p-3 text-sm leading-6 text-blue-500"
+                aria-live="polite"
+                className={`rounded-xl p-3 text-sm leading-6 ${
+                  isSuccess
+                    ? "bg-green-500/10 text-green-600"
+                    : "bg-red-500/10 text-red-500"
+                }`}
               >
                 {status}
               </p>

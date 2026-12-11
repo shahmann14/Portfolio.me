@@ -10,5 +10,6 @@ export const navigationItems: NavigationItem[] = [
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
   { label: "Achievements", href: "#achievements" },
+  { label: "GitHub", href: "#github" },
   { label: "Contact", href: "#contact" },
 ];

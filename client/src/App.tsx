@@ -10,6 +10,7 @@ import ProjectsSection from "./sections/Projects/ProjectsSection";
 import ExperienceSection from "./sections/Experience/ExperienceSection";
 import AchievementsSection from "./sections/Achievements/AchievementsSection";
 import ContactSection from "./sections/Contact/ContactSection";
+import GitHubActivitySection from "./sections/GitHub/GitHubActivitySection";
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
         <ProjectsSection />
         <ExperienceSection />
         <AchievementsSection />
+        <GitHubActivitySection />
         <ContactSection />
       </main>
     </>
