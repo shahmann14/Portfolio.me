@@ -9,8 +9,13 @@ const githubRoutes = require("./routes/githubRoutes");
 
 const app = express();
 
+const allowedOrigins = [
+  "https://portfolio-me-azure-xi.vercel.app",
+  "https://portfolio-9zqp071d1-manns-projects-258a174c.vercel.app",
+];
+
 app.use(cors({
-  origin: process.env.CLIENT_URL
+  origin: allowedOrigins,
 }));
 
 app.use(express.json());
