@@ -8,9 +8,8 @@ export const profile = {
     "I'm a developer passionate about web development, java development, problem-solving, and building useful digital products.",
 
   roles: [
-    "Full Stack Developer",
-    "React Developer",
-    "Java Developer",
+    "MERN Stack Developer",
+    "Java Developer(Low level)",
     "Problem Solver",
     "Tech Enthusiast",
   ],
